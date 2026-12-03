@@ -1,0 +1,2 @@
+"NSCameraUsageDescription" = "PromptPace usa la cámara para grabar tu presentación mientras lees el teleprompter.";
+"NSMicrophoneUsageDescription" = "PromptPace usa el micrófono para grabar audio y avanzar el teleprompter mientras hablas.";

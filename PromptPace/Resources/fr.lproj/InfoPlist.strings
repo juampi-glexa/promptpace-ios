@@ -1,0 +1,2 @@
+"NSCameraUsageDescription" = "PromptPace utilise la caméra pour enregistrer votre présentation pendant que vous lisez le prompteur.";
+"NSMicrophoneUsageDescription" = "PromptPace utilise le microphone pour enregistrer l’audio et faire défiler le prompteur lorsque vous parlez.";

@@ -1,0 +1,2 @@
+"NSCameraUsageDescription" = "PromptPace는 텔레프롬프터를 읽는 동안 발표를 녹화하기 위해 카메라를 사용합니다.";
+"NSMicrophoneUsageDescription" = "PromptPace는 오디오를 녹음하고 말하는 동안 텔레프롬프터를 스크롤하기 위해 마이크를 사용합니다.";
