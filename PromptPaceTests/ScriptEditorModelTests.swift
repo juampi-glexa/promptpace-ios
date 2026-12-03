@@ -5,7 +5,8 @@ import Testing
 @MainActor
 struct ScriptEditorModelTests {
     private func makeEditor(repository: ControlledScripts) -> (AppModel, ScriptEditorModel) {
-        let app = AppModel(scriptRepository: repository, mediaRepository: EmptyMedia(), settingsRepository: EmptySettings())
+        let app = AppModel(scriptRepository: repository, mediaRepository: EmptyMedia(), settingsRepository: EmptySettings(),
+            photoLibrary: FakePhotoLibrary())
         return (app, ScriptEditorModel(app: app, script: Script(title: "Title", content: "Original")))
     }
 

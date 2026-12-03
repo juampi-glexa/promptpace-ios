@@ -22,7 +22,8 @@ final class ReviewLayoutRenderingTests: XCTestCase {
         for (name, size, dynamicType, playbackState, verticalVideo) in cases {
             let playback = RenderPlayback(state: playbackState, verticalVideo: verticalVideo)
             let capture = RenderCapture()
-            let app = AppModel(scriptRepository: RenderScripts(), mediaRepository: RenderMedia(), settingsRepository: RenderSettings())
+            let app = AppModel(scriptRepository: RenderScripts(), mediaRepository: RenderMedia(), settingsRepository: RenderSettings(),
+                photoLibrary: FakePhotoLibrary())
             let review = RecordingView(model: app, script: Script(title: "Layout", content: ""), capture: capture,
                 makePlayback: { _, _ in playback }, onGallery: {})
             let content: AnyView

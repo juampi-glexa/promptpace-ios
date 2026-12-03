@@ -148,3 +148,12 @@
 "take_finish_close_confirm" = "Fechar e manter tomada";
 "take_finish_close_message" = "A tomada será mantida na Galeria quando a gravação terminar. Não force o fechamento do app durante a finalização.";
 "media_recovered" = "Tomada recuperada";
+"video_save_to_photos" = "Salvar em Fotos";
+"photos_saved_title" = "Salvo em Fotos";
+"photos_saved_message" = "O vídeo agora está na sua biblioteca de Fotos.";
+"photos_access_title" = "Acesso às Fotos necessário";
+"photos_access_message" = "O PromptPace precisa de permissão para adicionar vídeos à sua biblioteca de Fotos. Você pode ativá-la em Ajustes.";
+"error_save_to_photos" = "Não foi possível salvar o vídeo em Fotos.";
+"action_open_settings" = "Abrir Ajustes";
+"photos_restricted_title" = "Acesso às Fotos restrito";
+"photos_restricted_message" = "O acesso às Fotos está restrito neste dispositivo, então o PromptPace não pode salvar vídeos lá.";

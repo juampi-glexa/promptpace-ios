@@ -28,6 +28,8 @@
 	<string>PromptPace uses the camera to record your presentation while you read the teleprompter.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>PromptPace uses the microphone to record audio and advance the teleprompter while you speak.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>PromptPace saves videos to your Photos library only when you choose to. It does not read your existing photos.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

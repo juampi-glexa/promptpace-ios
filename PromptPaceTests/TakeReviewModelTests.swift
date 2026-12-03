@@ -54,7 +54,7 @@ struct TakeReviewModelTests {
 
     private func model(capture: ReviewTestSession) -> TakeReviewModel {
         let app = AppModel(scriptRepository: ReviewTestScripts(), mediaRepository: ReviewTestMedia(),
-                           settingsRepository: ReviewTestSettings())
+                           settingsRepository: ReviewTestSettings(), photoLibrary: FakePhotoLibrary())
         return TakeReviewModel(app: app, capture: capture, title: "Take")
     }
 }
