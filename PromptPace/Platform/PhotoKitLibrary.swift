@@ -25,8 +25,8 @@ struct PhotoKitLibrary: PhotoLibrarySaving {
         let requestWasCreated = OSAllocatedUnfairLock(initialState: false)
         do {
             try await PHPhotoLibrary.shared().performChanges {
-                let request = PHAssetCreationRequest.creationRequestForAssetFromVideo(atFileURL: url)
-                requestWasCreated.withLock { $0 = request != nil }
+                let created = PHAssetCreationRequest.creationRequestForAssetFromVideo(atFileURL: url) != nil
+                requestWasCreated.withLock { $0 = created }
             }
         } catch {
             throw PhotoLibraryError.saveFailed
