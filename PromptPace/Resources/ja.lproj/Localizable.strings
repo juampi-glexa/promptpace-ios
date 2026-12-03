@@ -155,3 +155,5 @@
 "photos_access_message" = "PromptPaceが写真ライブラリにビデオを追加するには許可が必要です。設定で有効にできます。";
 "error_save_to_photos" = "ビデオを写真に保存できませんでした。";
 "action_open_settings" = "設定を開く";
+"photos_restricted_title" = "写真へのアクセスが制限されています";
+"photos_restricted_message" = "このデバイスでは写真へのアクセスが制限されているため、PromptPaceはビデオを保存できません。";

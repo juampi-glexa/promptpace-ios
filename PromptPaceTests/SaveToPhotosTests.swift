@@ -7,15 +7,28 @@ actor FakePhotoLibrary: PhotoLibrarySaving {
         case saved
         case failure(PhotoLibraryError)
         case cancelled
+        case blocked
     }
 
     private let outcome: Outcome
     private(set) var savedURLs: [URL] = []
+    private(set) var callCount = 0
+    private let started = AsyncStream<Void>.makeStream()
+    private let released = AsyncStream<Void>.makeStream()
 
     init(outcome: Outcome = .saved) { self.outcome = outcome }
 
+    func waitUntilStarted() async { for await _ in started.stream { break } }
+    func release() { released.continuation.yield(()); released.continuation.finish() }
+
     func saveVideo(at url: URL) async throws {
+        callCount += 1
         switch outcome {
+        case .blocked:
+            started.continuation.yield(())
+            started.continuation.finish()
+            for await _ in released.stream { break }
+            savedURLs.append(url)
         case .saved: savedURLs.append(url)
         case .failure(let error): throw error
         case .cancelled: throw CancellationError()
@@ -49,6 +62,29 @@ struct SaveToPhotosTests {
         await model.saveToPhotos(video)
         #expect(model.photoLibraryAlert == .accessDenied)
         #expect(model.errorMessage == nil)
+        #expect(!model.isSavingToPhotos)
+    }
+
+    @Test func restrictedAccessShowsInformationalAlert() async {
+        let library = FakePhotoLibrary(outcome: .failure(.accessRestricted))
+        let model = makeModel(library)
+        await model.saveToPhotos(video)
+        #expect(model.photoLibraryAlert == .accessRestricted)
+        #expect(model.errorMessage == nil)
+    }
+
+    @Test func concurrentSavesReachTheLibraryOnce() async {
+        let library = FakePhotoLibrary(outcome: .blocked)
+        let model = makeModel(library)
+        let first = Task { await model.saveToPhotos(video) }
+        await library.waitUntilStarted()
+        #expect(model.isSavingToPhotos)
+        await model.saveToPhotos(video)
+        await library.release()
+        await first.value
+        #expect(await library.callCount == 1)
+        #expect(await library.savedURLs == [video.url])
+        #expect(model.photoLibraryAlert == .saved)
         #expect(!model.isSavingToPhotos)
     }
 

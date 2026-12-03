@@ -155,3 +155,5 @@
 "photos_access_message" = "PromptPace memerlukan izin untuk menambahkan video ke pustaka Foto Anda. Anda dapat mengaktifkannya di Pengaturan.";
 "error_save_to_photos" = "Video tidak dapat disimpan ke Foto.";
 "action_open_settings" = "Buka Pengaturan";
+"photos_restricted_title" = "Akses Foto dibatasi";
+"photos_restricted_message" = "Akses ke Foto dibatasi di perangkat ini, sehingga PromptPace tidak dapat menyimpan video di sana.";

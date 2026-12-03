@@ -156,3 +156,5 @@
 "photos_access_message" = "PromptPace needs permission to add videos to your Photos library. You can enable it in Settings.";
 "error_save_to_photos" = "The video could not be saved to Photos.";
 "action_open_settings" = "Open Settings";
+"photos_restricted_title" = "Photos access restricted";
+"photos_restricted_message" = "Access to Photos is restricted on this device, so PromptPace cannot save videos there.";

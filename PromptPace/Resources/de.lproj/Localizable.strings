@@ -155,3 +155,5 @@
 "photos_access_message" = "PromptPace benötigt die Berechtigung, Videos zu deiner Fotomediathek hinzuzufügen. Du kannst sie in den Einstellungen aktivieren.";
 "error_save_to_photos" = "Das Video konnte nicht in Fotos gesichert werden.";
 "action_open_settings" = "Einstellungen öffnen";
+"photos_restricted_title" = "Zugriff auf Fotos eingeschränkt";
+"photos_restricted_message" = "Der Zugriff auf Fotos ist auf diesem Gerät eingeschränkt, daher kann PromptPace dort keine Videos sichern.";

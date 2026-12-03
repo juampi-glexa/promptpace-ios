@@ -1,8 +1,10 @@
 import Foundation
 
 enum PhotoLibraryError: Error, Equatable, Sendable {
-    /// The user denied or restricted add-only access to the photo library.
+    /// The user denied add-only access; they can change it in Settings.
     case accessDenied
+    /// Access is restricted by the system (Screen Time, MDM); the user cannot change it.
+    case accessRestricted
     /// Access was granted but the video could not be stored.
     case saveFailed
 }

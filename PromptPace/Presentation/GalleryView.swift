@@ -72,6 +72,11 @@ struct GalleryView: View {
         } message: {
             Text("photos_access_message")
         }
+        .alert("photos_restricted_title", isPresented: photoRestrictedBinding) {
+            Button("action_ok") { model.photoLibraryAlert = nil }
+        } message: {
+            Text("photos_restricted_message")
+        }
         .confirmationDialog(
             "video_delete_title",
             isPresented: deleteBinding,
@@ -159,6 +164,13 @@ struct GalleryView: View {
         Binding(
             get: { model.photoLibraryAlert == .accessDenied },
             set: { if !$0, model.photoLibraryAlert == .accessDenied { model.photoLibraryAlert = nil } }
+        )
+    }
+
+    private var photoRestrictedBinding: Binding<Bool> {
+        Binding(
+            get: { model.photoLibraryAlert == .accessRestricted },
+            set: { if !$0, model.photoLibraryAlert == .accessRestricted { model.photoLibraryAlert = nil } }
         )
     }
 

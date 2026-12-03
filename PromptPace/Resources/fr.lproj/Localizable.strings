@@ -155,3 +155,5 @@
 "photos_access_message" = "PromptPace a besoin de l’autorisation d’ajouter des vidéos à votre photothèque. Vous pouvez l’activer dans Réglages.";
 "error_save_to_photos" = "Impossible d’enregistrer la vidéo dans Photos.";
 "action_open_settings" = "Ouvrir les Réglages";
+"photos_restricted_title" = "Accès à Photos restreint";
+"photos_restricted_message" = "L’accès à Photos est restreint sur cet appareil ; PromptPace ne peut donc pas y enregistrer de vidéos.";

@@ -15,7 +15,7 @@ struct LocalizationTests {
         "error_recording_interrupted", "error_invalid_recording", "take_finish_close_title",
         "take_finish_close_confirm", "take_finish_close_message", "media_recovered",
         "video_save_to_photos", "photos_saved_title", "photos_saved_message", "photos_access_title",
-        "photos_access_message", "error_save_to_photos", "action_open_settings"
+        "photos_access_message", "photos_restricted_title", "photos_restricted_message", "error_save_to_photos", "action_open_settings"
     ]
 
     @Test func controlsErrorsAndPermissionDescriptionsAreTranslated() throws {

@@ -4,6 +4,7 @@ import Observation
 enum PhotoLibraryAlert: Equatable {
     case saved
     case accessDenied
+    case accessRestricted
 }
 
 @MainActor
@@ -154,6 +155,8 @@ final class AppModel {
             return
         } catch PhotoLibraryError.accessDenied {
             photoLibraryAlert = .accessDenied
+        } catch PhotoLibraryError.accessRestricted {
+            photoLibraryAlert = .accessRestricted
         } catch {
             errorMessage = String(localized: "error_save_to_photos")
         }

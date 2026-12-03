@@ -155,3 +155,5 @@
 "photos_access_message" = "PromptPace necesita permiso para añadir vídeos a tu fototeca. Puedes activarlo en Ajustes.";
 "error_save_to_photos" = "No se pudo guardar el vídeo en Fotos.";
 "action_open_settings" = "Abrir Ajustes";
+"photos_restricted_title" = "Acceso a Fotos restringido";
+"photos_restricted_message" = "El acceso a Fotos está restringido en este dispositivo, así que PromptPace no puede guardar vídeos allí.";
