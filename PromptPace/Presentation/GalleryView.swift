@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct GalleryView: View {
     @Bindable var model: AppModel
@@ -7,6 +8,7 @@ struct GalleryView: View {
     @State private var recordingToRename: MediaRecording?
     @State private var recordingToDelete: MediaRecording?
     @State private var newName = ""
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
         ScrollView {
@@ -56,6 +58,20 @@ struct GalleryView: View {
                 Task { await model.rename(recording, to: newName) }
             }
         }
+        .alert("photos_saved_title", isPresented: photoSavedBinding) {
+            Button("action_ok") { model.photoLibraryAlert = nil }
+        } message: {
+            Text("photos_saved_message")
+        }
+        .alert("photos_access_title", isPresented: photoAccessBinding) {
+            Button("action_cancel", role: .cancel) { model.photoLibraryAlert = nil }
+            Button("action_open_settings") {
+                model.photoLibraryAlert = nil
+                if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+            }
+        } message: {
+            Text("photos_access_message")
+        }
         .confirmationDialog(
             "video_delete_title",
             isPresented: deleteBinding,
@@ -103,6 +119,11 @@ struct GalleryView: View {
                 ShareLink(item: recording.url) {
                     Label("video_share", systemImage: "square.and.arrow.up")
                 }
+                if recording.kind == .video {
+                    Button("video_save_to_photos", systemImage: "square.and.arrow.down") {
+                        Task { await model.saveToPhotos(recording) }
+                    }
+                }
                 Button("video_rename", systemImage: "pencil") {
                     newName = recording.title
                     recordingToRename = recording
@@ -124,6 +145,20 @@ struct GalleryView: View {
         Binding(
             get: { recordingToRename != nil },
             set: { if !$0 { recordingToRename = nil } }
+        )
+    }
+
+    private var photoSavedBinding: Binding<Bool> {
+        Binding(
+            get: { model.photoLibraryAlert == .saved },
+            set: { if !$0, model.photoLibraryAlert == .saved { model.photoLibraryAlert = nil } }
+        )
+    }
+
+    private var photoAccessBinding: Binding<Bool> {
+        Binding(
+            get: { model.photoLibraryAlert == .accessDenied },
+            set: { if !$0, model.photoLibraryAlert == .accessDenied { model.photoLibraryAlert = nil } }
         )
     }
 

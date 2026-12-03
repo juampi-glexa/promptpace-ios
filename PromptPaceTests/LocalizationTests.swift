@@ -13,7 +13,9 @@ struct LocalizationTests {
         "error_rename_media", "error_save_script", "error_title",
         "media_loading", "media_playback_failed", "media_validating", "media_finishing_camera",
         "error_recording_interrupted", "error_invalid_recording", "take_finish_close_title",
-        "take_finish_close_confirm", "take_finish_close_message", "media_recovered"
+        "take_finish_close_confirm", "take_finish_close_message", "media_recovered",
+        "video_save_to_photos", "photos_saved_title", "photos_saved_message", "photos_access_title",
+        "photos_access_message", "error_save_to_photos", "action_open_settings"
     ]
 
     @Test func controlsErrorsAndPermissionDescriptionsAreTranslated() throws {
@@ -27,7 +29,7 @@ struct LocalizationTests {
                 #expect(value != english[key], "Untranslated \(locale):\(key)")
             }
             let permissions = try resources(locale: locale, name: "InfoPlist")
-            for key in ["NSCameraUsageDescription", "NSMicrophoneUsageDescription"] {
+            for key in ["NSCameraUsageDescription", "NSMicrophoneUsageDescription", "NSPhotoLibraryAddUsageDescription"] {
                 let value = try #require(permissions[key])
                 #expect(!value.isEmpty)
                 #expect(value != englishPermissions[key], "Untranslated \(locale):\(key)")

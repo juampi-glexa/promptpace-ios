@@ -1,6 +1,11 @@
 import Foundation
 import Observation
 
+enum PhotoLibraryAlert: Equatable {
+    case saved
+    case accessDenied
+}
+
 @MainActor
 @Observable
 final class AppModel {
@@ -9,6 +14,8 @@ final class AppModel {
     var settings = TeleprompterSettings()
     var shouldShowRatePrompt = false
     var errorMessage: String?
+    var photoLibraryAlert: PhotoLibraryAlert?
+    private(set) var isSavingToPhotos = false
 
     private var settingsWrite: Task<Void, Never>?
 
@@ -18,11 +25,13 @@ final class AppModel {
     private let listMedia: ListMedia
     private let mediaRepository: any MediaRepository
     private let settingsRepository: any SettingsRepository
+    private let photoLibrary: any PhotoLibrarySaving
 
     init(
         scriptRepository: any ScriptRepository,
         mediaRepository: any MediaRepository,
-        settingsRepository: any SettingsRepository
+        settingsRepository: any SettingsRepository,
+        photoLibrary: any PhotoLibrarySaving
     ) {
         listScripts = ListScripts(repository: scriptRepository)
         saveScriptUseCase = SaveScript(repository: scriptRepository)
@@ -30,6 +39,7 @@ final class AppModel {
         listMedia = ListMedia(repository: mediaRepository)
         self.mediaRepository = mediaRepository
         self.settingsRepository = settingsRepository
+        self.photoLibrary = photoLibrary
     }
 
     func load() async {
@@ -129,6 +139,23 @@ final class AppModel {
             await refreshRecordings()
         } catch {
             errorMessage = String(localized: "error_delete_media")
+        }
+    }
+
+    func saveToPhotos(_ recording: MediaRecording) async {
+        // A permission prompt may be on screen; ignore repeated taps meanwhile.
+        guard recording.kind == .video, !isSavingToPhotos else { return }
+        isSavingToPhotos = true
+        defer { isSavingToPhotos = false }
+        do {
+            try await photoLibrary.saveVideo(at: recording.url)
+            photoLibraryAlert = .saved
+        } catch is CancellationError {
+            return
+        } catch PhotoLibraryError.accessDenied {
+            photoLibraryAlert = .accessDenied
+        } catch {
+            errorMessage = String(localized: "error_save_to_photos")
         }
     }
 

@@ -148,3 +148,10 @@
 "take_finish_close_confirm" = "Schließen und Aufnahme behalten";
 "take_finish_close_message" = "Die Aufnahme wird nach Abschluss in der Galerie behalten. Beende die App währenddessen nicht erzwungen.";
 "media_recovered" = "Wiederhergestellte Aufnahme";
+"video_save_to_photos" = "In Fotos sichern";
+"photos_saved_title" = "In Fotos gesichert";
+"photos_saved_message" = "Das Video befindet sich jetzt in deiner Fotomediathek.";
+"photos_access_title" = "Zugriff auf Fotos erforderlich";
+"photos_access_message" = "PromptPace benötigt die Berechtigung, Videos zu deiner Fotomediathek hinzuzufügen. Du kannst sie in den Einstellungen aktivieren.";
+"error_save_to_photos" = "Das Video konnte nicht in Fotos gesichert werden.";
+"action_open_settings" = "Einstellungen öffnen";

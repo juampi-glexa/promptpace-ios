@@ -1,2 +1,3 @@
 "NSCameraUsageDescription" = "PromptPaceは、テレプロンプターを読みながらプレゼンテーションを録画するためにカメラを使用します。";
 "NSMicrophoneUsageDescription" = "PromptPaceは、音声を録音し、話している間にテレプロンプターを進めるためにマイクを使用します。";
+"NSPhotoLibraryAddUsageDescription" = "PromptPaceは、あなたが選択したときにのみビデオを写真ライブラリに保存します。既存の写真は読み取りません。";

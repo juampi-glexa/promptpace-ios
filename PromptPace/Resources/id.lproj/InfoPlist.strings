@@ -1,2 +1,3 @@
 "NSCameraUsageDescription" = "PromptPace menggunakan kamera untuk merekam presentasi saat Anda membaca teleprompter.";
 "NSMicrophoneUsageDescription" = "PromptPace menggunakan mikrofon untuk merekam audio dan menggulir teleprompter saat Anda berbicara.";
+"NSPhotoLibraryAddUsageDescription" = "PromptPace menyimpan video ke pustaka Foto Anda hanya saat Anda memilihnya. Foto Anda yang sudah ada tidak dibaca.";

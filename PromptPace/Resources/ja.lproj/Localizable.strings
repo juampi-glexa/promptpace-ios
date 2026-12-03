@@ -148,3 +148,10 @@
 "take_finish_close_confirm" = "閉じてテイクを保持";
 "take_finish_close_message" = "録画・録音の終了後、テイクはギャラリーに保持されます。終了処理中はアプリを強制終了しないでください。";
 "media_recovered" = "復元したテイク";
+"video_save_to_photos" = "写真に保存";
+"photos_saved_title" = "写真に保存しました";
+"photos_saved_message" = "ビデオが写真ライブラリに追加されました。";
+"photos_access_title" = "写真へのアクセスが必要です";
+"photos_access_message" = "PromptPaceが写真ライブラリにビデオを追加するには許可が必要です。設定で有効にできます。";
+"error_save_to_photos" = "ビデオを写真に保存できませんでした。";
+"action_open_settings" = "設定を開く";

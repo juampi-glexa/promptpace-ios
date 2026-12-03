@@ -149,3 +149,10 @@
 "take_finish_close_confirm" = "Close and keep take";
 "take_finish_close_message" = "The take will be kept in Gallery when recording finishes. Do not force quit the app while it is finishing.";
 "media_recovered" = "Recovered take";
+"video_save_to_photos" = "Save to Photos";
+"photos_saved_title" = "Saved to Photos";
+"photos_saved_message" = "The video is now in your Photos library.";
+"photos_access_title" = "Photos access needed";
+"photos_access_message" = "PromptPace needs permission to add videos to your Photos library. You can enable it in Settings.";
+"error_save_to_photos" = "The video could not be saved to Photos.";
+"action_open_settings" = "Open Settings";

@@ -1,2 +1,3 @@
 "NSCameraUsageDescription" = "PromptPace verwendet die Kamera, um deine Präsentation aufzunehmen, während du den Teleprompter liest.";
 "NSMicrophoneUsageDescription" = "PromptPace verwendet das Mikrofon, um Audio aufzunehmen und den Teleprompter während des Sprechens weiterzubewegen.";
+"NSPhotoLibraryAddUsageDescription" = "PromptPace speichert Videos nur dann in deiner Fotomediathek, wenn du es auswählst. Vorhandene Fotos werden nicht gelesen.";

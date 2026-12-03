@@ -1,2 +1,3 @@
 "NSCameraUsageDescription" = "PromptPace टेलीप्रॉम्प्टर पढ़ते समय आपकी प्रस्तुति रिकॉर्ड करने के लिए कैमरे का उपयोग करता है।";
 "NSMicrophoneUsageDescription" = "PromptPace ऑडियो रिकॉर्ड करने और आपके बोलने पर टेलीप्रॉम्प्टर को आगे बढ़ाने के लिए माइक्रोफ़ोन का उपयोग करता है।";
+"NSPhotoLibraryAddUsageDescription" = "PromptPace वीडियो को आपकी फ़ोटो लाइब्रेरी में तभी सहेजता है जब आप चुनते हैं। यह आपकी मौजूदा फ़ोटो नहीं पढ़ता।";

@@ -11,7 +11,8 @@ struct PromptPaceApp: App {
         let media = FileMediaRepository()
         mediaRepository = media
         _model = State(initialValue: AppModel(scriptRepository: FileScriptRepository(),
-            mediaRepository: media, settingsRepository: UserDefaultsSettingsRepository()))
+            mediaRepository: media, settingsRepository: UserDefaultsSettingsRepository(),
+            photoLibrary: PhotoKitLibrary()))
     }
 
     var body: some Scene {
